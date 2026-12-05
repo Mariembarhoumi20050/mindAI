@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindAI direction artistique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : calme, rassurant, étudiant ; jamais clinique
+   IDEA une ruelle de Sidi Bou Saïd : murs blancs, portes bleues, bougainvillier ; de l'air et de la lumière
+   PICTURE la maquette du dashboard étudiant, grande, puis le chat MindBot et une question MindProfile
+   COLOUR blanc chaux, bleu porte #1f5fae dominant, menthe #2f9e7a pour le progrès, bougainvillier #d6336c en accent rare
+   TYPE Manrope 800 pour les titres + Manrope pour le texte, Noto Sans Arabic pour la Derja en arabe
+   LAYOUT bande bleue avec titre puis maquette pleine largeur ; sections en deux colonnes ; tout s'empile sous 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0f1b2d,#e8eef7);--mute:light-dark(#566275,#9fb0c6);
+--line:light-dark(#dfe6ef,#22324a);--surf:light-dark(#ffffff,#111d31);--sky:light-dark(#eef4fb,#13233a);
+--blue:light-dark(#1f5fae,#6aa6ec);--deep:light-dark(#0e3a70,#0a2447);--onblue:#ffffff;
+--mint:light-dark(#2f9e7a,#5fd3a8);--minttint:light-dark(#e6f5ef,#12302a);
+--pink:light-dark(#d6336c,#f06595);--pinktint:light-dark(#fdeef3,#3a1626);--sun:light-dark(#e08a1e,#f2b25c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+.hero{background:var(--deep);color:var(--onblue);padding-bottom:0}
+.hero p{color:#d6e4f5;font-size:17px}
+.herotop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:32px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.key{border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;font-size:14px;color:#fff;white-space:nowrap}
+svg.lucide{width:18px;height:18px;stroke-width:2;flex:none}
+/* fenêtre de maquette */
+.win{background:var(--bg);color:var(--ink);border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0;overflow:hidden;container-type:inline-size}
+.win.full{border-radius:16px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sky)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;min-height:620px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;padding:0 8px 18px}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff}
+.nav{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;color:var(--mute);font-weight:600;font-size:15px}
+.nav.on{background:var(--sky);color:var(--blue)}
+.help{margin-top:auto;background:var(--pinktint);border-radius:12px;padding:14px;font-size:14px}
+.help b{display:flex;gap:8px;align-items:center;color:var(--pink);margin-bottom:4px}
+.main{padding:24px clamp(16px,3cqi,32px);display:grid;gap:18px;align-content:start}
+.greet{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.greet h3{font-size:26px;font-weight:800}
+.greet small{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.tint{background:var(--sky);border-color:transparent}
+.next{background:var(--blue);color:#fff;border:0;display:grid;gap:10px}
+.next p{color:#e1ecfa;margin:0}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.next .lbl{color:#cfe0f6}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px Manrope,sans-serif;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.lite{background:#fff;color:var(--blue)}
+.btn.sec{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--blue);padding:0 10px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.prog{height:8px;border-radius:99px;background:#ffffff33;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px}
+.dim{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.track{height:10px;border-radius:99px;background:var(--sky);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.dim span:last-child{text-align:right;color:var(--mute);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-top:8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.week div{text-align:center;font-size:13px;color:var(--mute)}
+.week i{display:block;aspect-ratio:1;border-radius:9px;background:var(--sky);margin-bottom:4px}
+.week i.f{background:var(--mint)}
+.reco{display:flex;gap:14px;align-items:flex-start}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ico.b{background:var(--sky);color:var(--blue)}.ico.m{background:var(--minttint);color:var(--mint)}.ico.s{background:color-mix(in srgb,var(--sun) 16%,transparent);color:var(--sun)}
+.reco p{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.fb{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap;background:var(--surf)}
+.ask{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 16px;color:var(--mute);font-size:15px}
+.ask span{flex:1}
+.tabs{display:none}
+@container (max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.grid{grid-template-columns:minmax(0,1fr)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);padding:8px 4px}
+.tabs div{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute)}.tabs .on{color:var(--blue)}}
+@container (max-width:420px){.dim{grid-template-columns:7.5em minmax(0,1fr) 4.8em}}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.lead{color:var(--mute);margin-bottom:22px}
+.chat{display:grid;gap:12px;padding:18px;background:var(--bg)}
+.msg{max-width:84%;padding:12px 16px;border-radius:18px;font-size:15px}
+.msg.u{justify-self:end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.b{background:var(--sky);border-bottom-left-radius:6px}
+.msg.b ul{margin:6px 0 0;padding-left:18px}
+.typing{display:flex;gap:4px;padding:14px 16px;background:var(--sky);border-radius:18px;width:max-content}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.35;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{40%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
+.disc{font-size:13px;color:var(--mute);text-align:center;padding:0 18px 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}
+.q{padding:22px;display:grid;gap:16px}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-weight:600}
+.qbar{height:8px;border-radius:99px;background:var(--sky);overflow:hidden}.qbar i{display:block;height:100%;width:45%;background:var(--mint);border-radius:99px}
+.q h3{font-size:22px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font:500 15px Manrope,sans-serif;background:var(--surf);color:var(--ink);cursor:pointer;text-align:left}
+.opt i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.sel{border-color:var(--blue);background:var(--sky);color:var(--blue);font-weight:700}.opt.sel i{border:6px solid var(--blue)}
+.qnav{display:flex;justify-content:space-between;gap:10px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.s{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.s div{height:84px}
+.s p{margin:0;padding:10px 12px;font-size:14px}
+.s b{display:block}
+.s code{font-size:13px;color:var(--mute)}
+.ts{display:grid;gap:14px}
+.ts div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.ts small{color:var(--mute);font-size:13px}
+.comps{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.field{display:grid;gap:6px;max-width:340px}
+.field label{font-weight:600;font-size:14px}
+.field input{font:16px Manrope,sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.field input:focus{outline:3px solid color-mix(in srgb,var(--blue) 35%,transparent);border-color:var(--blue)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rules h3{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.rules p{font-size:15px;color:var(--mute)}
+.val{background:var(--deep);color:#fff}
+.val ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:72ch}
+.val p{color:#d6e4f5}
+.sample{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.herotop,.two{grid-template-columns:minmax(0,1fr)}.keys{justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="herotop">
+   <div>
+    <h1>MindAI, direction artistique « Bleu de Sidi Bou Saïd »</h1>
+    <p style="margin-top:16px">Murs blanchis à la chaux, portes bleues, une touche de bougainvillier. Une interface lumineuse et calme, ancrée en Tunisie, qui donne envie de revenir chaque semaine.</p>
+   </div>
+   <div class="keys"><span class="key">Calme</span><span class="key">Bienveillant</span><span class="key">Lumineux</span><span class="key">Tunisien</span><span class="key">Accessible AA</span></div>
+  </div>
+
+  <div class="win" aria-label="Maquette du dashboard étudiant">
+   <div class="bar"><i></i><i></i><i></i></div>
+   <div class="app">
+    <aside class="side">
+     <div class="logo"><span class="mark"><i data-lucide="sparkles"></i></span>MindAI</div>
+     <div class="nav on"><i data-lucide="home"></i>Accueil</div>
+     <div class="nav"><i data-lucide="message-circle"></i>MindBot</div>
+     <div class="nav"><i data-lucide="clipboard-list"></i>MindProfile</div>
+     <div class="nav"><i data-lucide="lightbulb"></i>MindCoach</div>
+     <div class="nav"><i data-lucide="user"></i>Mon profil</div>
+     <div class="nav"><i data-lucide="settings"></i>Paramètres</div>
+     <div class="help"><b><i data-lucide="life-buoy"></i>Besoin de parler ?</b>Des personnes sont là pour t'écouter. Voir les ressources d'aide.</div>
+    </aside>
+    <main class="main">
+     <div class="greet">
+      <div><h3>Sbah el khir, Yasmine</h3><small>Jeudi 5 décembre · Semaine de révisions</small></div>
+      <span class="btn pri"><i data-lucide="message-circle"></i>Parler à MindBot</span>
+     </div>
+     <div class="grid">
+      <div class="card next">
+       <div class="lbl"><i data-lucide="clipboard-list"></i>Ta prochaine étape</div>
+       <h3 style="font-size:22px">Termine ton auto-évaluation</h3>
+       <p>Il reste une dimension : organisation et gestion du temps. Environ 3 minutes.</p>
+       <div class="prog"><i style="width:75%"></i></div>
+       <div><span class="btn lite">Reprendre <i data-lucide="chevron-right"></i></span></div>
+      </div>
+      <div class="card tint">
+       <div class="lbl"><i data-lucide="flame"></i>Ta régularité cette semaine</div>
+       <div class="week">
+        <div><i class="f"></i>L</div><div><i class="f"></i>M</div><div><i></i>M</div><div><i class="f"></i>J</div><div><i></i>V</div><div><i></i>S</div><div><i></i>D</div>
+       </div>
+       <p class="note">3 jours actifs. Chaque petit pas compte.</p>
+      </div>
+     </div>
+     <div class="grid">
+      <div class="card">
+       <div class="lbl"><i data-lucide="bar-chart-3"></i>Tes indicateurs d'auto-évaluation</div>
+       <div class="dim"><span>Stress académique</span><div class="track"><i style="width:62%"></i></div><span>Modéré</span></div>
+       <div class="dim"><span>Procrastination</span><div class="track"><i style="width:71%"></i></div><span>Élevé</span></div>
+       <div class="dim"><span>Motivation</span><div class="track"><i style="width:58%;background:var(--mint)"></i></div><span>Moyenne</span></div>
+       <div class="note"><i data-lucide="shield-check"></i>Indicateurs déclaratifs, pas un diagnostic.</div>
+      </div>
+      <div class="card">
+       <div class="lbl"><i data-lucide="lightbulb"></i>Conseil du jour</div>
+       <div class="reco"><span class="ico s"><i data-lucide="timer"></i></span>
+        <div><h3>Méthode Pomodoro</h3><p>25 minutes de travail, 5 minutes de pause. Choisis une seule tâche pour la première session.</p>
+         <div class="fb"><span class="chip"><i data-lucide="thumbs-up"></i>Utile</span><span class="chip"><i data-lucide="thumbs-down"></i>Pas pour moi</span></div></div>
+       </div>
+      </div>
+     </div>
+     <div class="ask"><span>Dis à MindBot ce qui te préoccupe…</span><span class="btn pri" style="padding:0 14px" aria-label="Envoyer"><i data-lucide="send"></i></span></div>
+    </main>
+   </div>
+   <nav class="tabs"><div class="on"><i data-lucide="home"></i>Accueil</div><div><i data-lucide="message-circle"></i>MindBot</div><div><i data-lucide="clipboard-list"></i>Profile</div><div><i data-lucide="lightbulb"></i>Coach</div><div><i data-lucide="user"></i>Moi</div></nav>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <p class="sample">Toutes les données et tous les prénoms de cette page sont fictifs.</p>
+  <h2>Les deux écrans clés</h2>
+  <p class="lead">MindBot répond en français ou en Derja, rappelle ses limites et oriente vers une aide humaine. MindProfile pose une question à la fois, sans jugement.</p>
+  <div class="two">
+   <div class="win full" aria-label="Maquette du chat MindBot">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="chat">
+     <div class="msg u">3andi examen nhar el thnin w ma bdit chay. 7asa rou7i mdabdab.</div>
+     <div class="msg b">Normal que tu te sentes dépassée quand l'examen approche, ça arrive à beaucoup d'étudiants. On découpe ensemble ?
+      <ul><li>Liste les 3 chapitres prioritaires</li><li>Aujourd'hui : un seul chapitre, en 2 sessions de 25 min</li><li>Ce soir : 10 min pour relire tes notes</li></ul></div>
+     <div class="typing" aria-label="MindBot écrit"><i></i><i></i><i></i></div>
+    </div>
+    <div class="chips"><span class="chip">Comment arrêter de procrastiner ?</span><span class="chip">J'ai peur d'échouer</span><span class="chip">Organiser ma semaine</span></div>
+    <div style="padding:0 18px 12px"><div class="ask"><span>Écris ton message…</span><span class="btn pri" style="padding:0 14px" aria-label="Envoyer"><i data-lucide="send"></i></span></div></div>
+    <p class="disc">MindBot n'est pas un psychologue et ne pose pas de diagnostic. En cas de détresse, parle à une personne de confiance ou consulte les ressources d'aide.</p>
+   </div>
+
+   <div class="win full" aria-label="Maquette d'une question MindProfile">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="q">
+     <div class="qtop"><span>Procrastination</span><span>Question 5 sur 11</span></div>
+     <div class="qbar"><i></i></div>
+     <h3>Au cours du dernier mois, j'ai repoussé le début de mes révisions alors que j'avais le temps.</h3>
+     <div class="opts" role="radiogroup" id="likert"></div>
+     <div class="qnav"><button class="btn sec" id="prev" type="button"><i data-lucide="chevron-left"></i>Précédente</button><button class="btn pri" id="next" type="button">Suivante<i data-lucide="chevron-right"></i></button></div>
+     <p class="note"><i data-lucide="shield-check"></i>Tes réponses restent privées. Tu peux les supprimer à tout moment.</p>
+    </div>
+   </div>
+  </div>
+  <p class="sample">La question est un exemple de forme : les questionnaires définitifs seront choisis et validés en Phase 5.</p>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sky)">
+ <div class="wrap two">
+  <div>
+   <h2>Couleurs</h2>
+   <p class="lead">Le bleu porte l'interface. La menthe signale le progrès. Le bougainvillier reste rare : aide humaine et moments importants.</p>
+   <div class="sw" id="sw"></div>
+  </div>
+  <div>
+   <h2>Typographie</h2>
+   <p class="lead">Manrope : ronde, lisible, professionnelle. Noto Sans Arabic prend le relais pour la Derja écrite en arabe.</p>
+   <div class="ts">
+    <div><small>Titre 44</small><span style="font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.05">Ton espace serein</span></div>
+    <div><small>Section 26</small><span style="font-size:26px;font-weight:800;letter-spacing:-.02em">Tes indicateurs</span></div>
+    <div><small>Texte 16</small><span>Un pas après l'autre, à ton rythme.</span></div>
+    <div><small>Légende 13</small><span style="font-size:13px;color:var(--mute)">Indicateurs déclaratifs, pas un diagnostic.</span></div>
+    <div><small>Derja</small><span lang="ar" dir="rtl" style="font-size:20px">كيفاش نجم نعاونك اليوم؟</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Composants réutilisables</h2>
+  <p class="lead">Coins arrondis de 12 à 16 px, bordures fines, aucune ombre lourde. Zones cliquables d'au moins 44 px, focus visible au clavier.</p>
+  <div class="comps">
+   <span class="btn pri"><i data-lucide="plus"></i>Nouvelle conversation</span>
+   <span class="btn sec">Annuler</span>
+   <span class="btn ghost"><i data-lucide="trash-2"></i>Supprimer</span>
+   <span class="chip"><i data-lucide="check" style="color:var(--mint)"></i>Utile</span>
+   <span class="chip" style="background:var(--pinktint);border-color:transparent;color:var(--pink)"><i data-lucide="heart-handshake"></i>Ressources d'aide</span>
+  </div>
+  <div class="two">
+   <div class="field"><label for="em">Adresse e-mail universitaire</label><input id="em" type="email" placeholder="prenom.nom@etudiant.tn"></div>
+   <div class="card"><div class="reco"><span class="ico m"><i data-lucide="calendar"></i></span><div><h3>Planning hebdomadaire</h3><p style="margin-bottom:0">Bloque deux créneaux fixes de révision par jour et protège-les comme un cours.</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sky)">
+ <div class="wrap">
+  <h2>Principes d'expérience</h2>
+  <div class="rules">
+   <div><h3><i data-lucide="heart-handshake"></i>Ton bienveillant</h3><p>Tutoiement, phrases courtes, jamais de jugement. On parle de « indicateurs », jamais de « diagnostic » ou de « trouble ».</p></div>
+   <div><h3><i data-lucide="life-buoy"></i>Aide toujours visible</h3><p>Le lien vers les ressources d'aide est présent sur chaque écran, dans la barre latérale et sous le chat.</p></div>
+   <div><h3><i data-lucide="flame"></i>Revenir sans pression</h3><p>Régularité de la semaine, prochaine étape claire, conseil du jour. Pas de classement, pas de notifications culpabilisantes.</p></div>
+   <div><h3><i data-lucide="sparkles"></i>Mouvement discret</h3><p>Transitions de 150 à 250 ms, indicateur de saisie animé. Tout s'arrête si l'utilisateur demande moins d'animations.</p></div>
+   <div><h3><i data-lucide="shield-check"></i>Confidentialité lisible</h3><p>Un rappel court près de chaque donnée sensible. Consentement et suppression accessibles depuis Paramètres.</p></div>
+   <div><h3><i data-lucide="bar-chart-3"></i>Admin sobre</h3><p>MindAnalytics reprend la même palette en plus dense : chiffres clés, courbes fines, aucun groupe de moins de 10 personnes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band val">
+ <div class="wrap">
+  <h2>À valider</h2>
+  <p>Après votre accord, je construis le frontend avec ces règles et des données fictives, page par page.</p>
+  <ol>
+   <li>Le concept « Bleu de Sidi Bou Saïd » et la palette (bleu, menthe, bougainvillier).</li>
+   <li>La police Manrope, avec Noto Sans Arabic pour la Derja.</li>
+   <li>Le tutoiement dans toute l'interface étudiante.</li>
+   <li>La structure du dashboard : prochaine étape, régularité, indicateurs, conseil du jour, accès MindBot.</li>
+   <li>Le lien « ressources d'aide » permanent (les contacts réels seront à fournir par vous).</li>
+   <li>La navigation : barre latérale sur ordinateur, barre d'onglets en bas sur mobile.</li>
+  </ol>
+ </div>
+</section>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+ const sw=[["Bleu porte","#1f5fae","Actions, navigation, MindBot"],["Bleu nuit","#0e3a70","Bandeaux, en-têtes"],["Ciel","#eef4fb","Surfaces teintées"],["Menthe","#2f9e7a","Progrès, réussite"],["Bougainvillier","#d6336c","Aide humaine, accent rare"],["Encre","#0f1b2d","Texte principal"]];
+ document.getElementById('sw').innerHTML=sw.map(([n,c,r])=>`<div class="s"><div style="background:${c}"></div><p><b>${n}</b><code>${c}</code><br>${r}</p></div>`).join('');
+ const opts=["Jamais","Rarement","Parfois","Souvent","Très souvent"];
+ const box=document.getElementById('likert');
+ let sel=3;
+ const render=()=>{box.innerHTML=opts.map((o,i)=>`<button type="button" role="radio" aria-checked="${i===sel}" class="opt${i===sel?' sel':''}" data-i="${i}"><i></i>${o}</button>`).join('')};
+ box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel=+b.dataset.i;render()});
+ render();
+ if(window.lucide)lucide.createIcons();
+}
+</script>
+</body>
+</html>
