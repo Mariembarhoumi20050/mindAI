@@ -55,7 +55,7 @@ def test_send_message_returns_reply_and_saves_both(student, fake_llm, db):
     body = r.json()
     assert body["user_message"]["content"] == "Je repousse toujours mes révisions"
     assert body["assistant_message"]["role"] == "assistant"
-    assert body["assistant_message"]["content"].startswith("[Réponse fictive]")
+    assert body["assistant_message"]["content"].startswith("Repousser une tâche")
     assert body["help_suggested"] is False
     assert body["conversation"]["title"] == "Je repousse toujours mes révisions"
 

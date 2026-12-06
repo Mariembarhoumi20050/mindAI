@@ -86,7 +86,7 @@ MindBot répond par un texte fixe (SAMU 190, Protection civile 198, page « Ress
 **Limite :** liste de mots-clés à faire relire par un professionnel ; faux positifs acceptés.
 
 ## D-021 — Fournisseur fictif `fake` par défaut sans clé (à valider, 2026-12-05)
-`LLM_PROVIDER=fake` renvoie des réponses marquées « [Réponse fictive] », sans réseau. Mots-clés `#quota`, `#timeout`, `#panne` pour tester les erreurs.
+`LLM_PROVIDER=fake` renvoie des réponses préécrites, sans réseau (la mention « [Réponse fictive] » a été retirée à la demande de la cheffe de projet, 2026-12-06). Mots-clés `#quota`, `#timeout`, `#panne` pour tester les erreurs.
 Pour Gemini : `LLM_PROVIDER=gemini` + `GEMINI_API_KEY` dans `backend/.env`. Le squelette Groq lève une erreur « non implémenté ».
 **Pourquoi :** développement et tests sans clé ni quota ; aucune bascule automatique entre fournisseurs.
 

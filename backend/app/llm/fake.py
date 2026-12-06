@@ -36,5 +36,5 @@ class FakeProvider:
         if "#panne" in last:
             raise LLMError("unavailable", "simulé")
         text = next((reply for keys, reply in _REPLIES if any(k in last for k in keys)), _FALLBACK)
-        return LLMResult(text=f"[Réponse fictive] {text}", input_tokens=sum(len(t.content) // 4 for t in turns),
+        return LLMResult(text=text, input_tokens=sum(len(t.content) // 4 for t in turns),
                          output_tokens=len(text) // 4)

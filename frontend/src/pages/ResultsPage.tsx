@@ -3,7 +3,7 @@ import { ArrowLeft, CheckCircle2, Lightbulb, TrendingDown, TrendingUp } from 'lu
 import { CartesianGrid, Legend, Line, LineChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ButtonLink } from '../components/ui/Button'
 import { Card, CardLabel } from '../components/ui/Card'
-import { ExampleQuestionsNote, NotDiagnosis } from '../components/ui/misc'
+import { NotDiagnosis } from '../components/ui/misc'
 import { DimensionBars } from '../components/DimensionBars'
 import { DIMENSIONS } from '../lib/dimensions'
 import { api } from '../lib/api'
@@ -146,7 +146,6 @@ export function ResultsPage() {
         </div>
         <ButtonLink to="/app/mindcoach">Voir mes conseils</ButtonLink>
       </Card>
-      <ExampleQuestionsNote />
     </div>
   )
 }

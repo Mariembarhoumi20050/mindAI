@@ -2,8 +2,8 @@ import { HeartHandshake, Phone, School, Users } from 'lucide-react'
 import { Card } from '../components/ui/Card'
 import { IconBadge, PageHeader } from '../components/ui/misc'
 
-// Numéros d'urgence publics en Tunisie. Les contacts universitaires restent
-// à compléter par la responsable du projet : ils ne doivent pas être inventés.
+// Numéros d'urgence publics en Tunisie. Aucun contact universitaire n'est inventé :
+// les coordonnées vérifiées pourront être ajoutées quand l'établissement les fournira.
 const emergency = [
   { label: 'SAMU (urgence médicale)', number: '190' },
   { label: 'Protection civile', number: '198' },
@@ -15,7 +15,7 @@ export function HelpPage() {
     <div className="grid max-w-[880px] animate-rise gap-5">
       <PageHeader title="Ressources d’aide" subtitle="Tu n’as pas à tout gérer seul·e. Ces personnes peuvent t’écouter et t’aider." />
 
-      <Card className="border-bloom/25 bg-bloom-50">
+      <Card className="border-bloom/20 bg-linear-to-br from-bloom-50 to-peach-50">
         <div className="flex gap-4">
           <IconBadge icon={Phone} tone="bloom" className="bg-white" />
           <div className="min-w-0">
@@ -39,26 +39,17 @@ export function HelpPage() {
         <Card>
           <IconBadge icon={School} />
           <h2 className="mt-4 text-lg font-bold">Cellule d’écoute de ton université</h2>
-          <dl className="mt-3 grid gap-1 text-[15px]">
-            <div className="flex gap-2">
-              <dt className="text-mute">Contact :</dt>
-              <dd className="font-medium text-mute italic">à compléter</dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="text-mute">Horaires :</dt>
-              <dd className="font-medium text-mute italic">à compléter</dd>
-            </div>
-          </dl>
+          <p className="mt-2 text-[15px] text-mute">
+            Beaucoup d’établissements ont une cellule d’écoute gratuite et confidentielle. Le secrétariat de ta faculté ou le service de la vie
+            étudiante peut t’indiquer comment la joindre.
+          </p>
         </Card>
         <Card>
           <IconBadge icon={HeartHandshake} tone="mint" />
           <h2 className="mt-4 text-lg font-bold">Médecine universitaire</h2>
-          <dl className="mt-3 grid gap-1 text-[15px]">
-            <div className="flex gap-2">
-              <dt className="text-mute">Contact :</dt>
-              <dd className="font-medium text-mute italic">à compléter</dd>
-            </div>
-          </dl>
+          <p className="mt-2 text-[15px] text-mute">
+            Le service de médecine universitaire peut t’écouter, t’orienter vers un psychologue ou un médecin, et t’accompagner dans la durée.
+          </p>
         </Card>
       </div>
 

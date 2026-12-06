@@ -5,9 +5,9 @@ import { cn } from '../../lib/cn'
 type Tone = 'plain' | 'tint' | 'brand'
 
 const tones: Record<Tone, string> = {
-  plain: 'border border-line bg-white',
-  tint: 'bg-brand-50',
-  brand: 'bg-brand text-white',
+  plain: 'border border-line/70 bg-white shadow-soft',
+  tint: 'bg-linear-to-br from-sky to-peach-50',
+  brand: 'relative overflow-hidden bg-linear-to-br from-brand-deep via-brand to-sea text-white shadow-lift',
 }
 
 interface CardProps extends HTMLAttributes<HTMLElement> {
@@ -16,7 +16,7 @@ interface CardProps extends HTMLAttributes<HTMLElement> {
 }
 
 export function Card({ tone = 'plain', as: Tag = 'section', className, ...props }: CardProps) {
-  return <Tag className={cn('rounded-2xl p-5', tones[tone], className)} {...props} />
+  return <Tag className={cn('rounded-3xl p-5 sm:p-6', tones[tone], className)} {...props} />
 }
 
 interface CardLabelProps {

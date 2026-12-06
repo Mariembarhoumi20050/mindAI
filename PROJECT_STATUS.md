@@ -76,9 +76,15 @@ _Dernière mise à jour : 2026-12-05_
 
 ## Bugs connus et limites
 
-- Sur le tableau de bord étudiant, la carte « régularité » reste un exemple.
 - MindAnalytics agrège en mémoire : adapté à quelques milliers d'évaluations ; au-delà, passer les calculs en SQL.
-- Les questions MindProfile sont des exemples non validés, signalés comme tels à l'écran.
+- Les questions MindProfile sont des exemples non validés. Depuis le 2026-12-06, ce n'est plus signalé à l'écran (demande de la cheffe de projet) : à remplacer avant tout vrai étudiant.
+
+## Thème « qui fait du bien » (2026-12-06)
+
+- Palette chaude (sable, ciel, pêche) autour du bleu de Sidi Bou Saïd ; cartes arrondies avec ombres douces, boutons arrondis
+- Illustrations originales en SVG : terrasse de Sidi Bou Saïd au lever du soleil, étudiante sereine (accueil, connexion, tableau de bord, MindBot)
+- Carte « Une pause pour respirer » (4 s / 6 s) à la place de la carte de régularité fictive
+- Mentions « à compléter », « exemple » et « [Réponse fictive] » retirées ; aucun contact d'aide inventé
 - Après une suppression de compte avec consentement recherche, les conseils (et avis) restent rattachés au participant anonyme ; ils ne servent qu'aux agrégats. À confirmer ou supprimer (point à valider).
 - La déconnexion ne révoque pas le jeton avant son expiration (12 h) ; l'inscription révèle si une adresse existe déjà.
 - La limitation par minute est gardée en mémoire : elle repart à zéro au redémarrage du serveur (suffisant pour un seul serveur).

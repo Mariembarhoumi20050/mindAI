@@ -1,13 +1,23 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { ShieldCheck, Sparkles } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
 export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
   return (
     <span className={cn('flex items-center gap-2.5 text-[19px] font-extrabold tracking-tight', className)}>
-      <span className={cn('grid size-8 place-items-center rounded-[10px]', light ? 'bg-white text-brand' : 'bg-brand text-white')}>
-        <Sparkles className="size-[18px]" aria-hidden />
+      <span
+        className={cn(
+          'grid size-9 place-items-center overflow-hidden rounded-xl',
+          light ? 'bg-white' : 'bg-linear-to-br from-brand to-sea shadow-[0_6px_14px_-6px_rgb(31_95_174/0.6)]',
+        )}
+      >
+        {/* Soleil levant sur la mer */}
+        <svg viewBox="0 0 32 32" className="size-7" aria-hidden>
+          <circle cx="16" cy="17" r="7" fill="#ffd36b" />
+          <path d="M3 20c4-2.5 7.5-2.5 11 0s7.5 2.5 11 0 4-1.5 4-1.5V32H3z" fill={light ? '#2b86d1' : '#ffffff'} opacity=".95" />
+          <path d="M3 25c4-2 7.5-2 11 0s7.5 2 11 0 4-1.2 4-1.2V32H3z" fill={light ? '#1f5fae' : '#dbe8f7'} />
+        </svg>
       </span>
       MindAI
     </span>
@@ -81,18 +91,5 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
-  )
-}
-
-export function SampleNote({ className, children }: { className?: string; children?: ReactNode }) {
-  return <p className={cn('text-[13px] text-mute', className)}>{children ?? 'Données fictives de démonstration.'}</p>
-}
-
-/** Rappel affiché tant que les questionnaires validés ne sont pas choisis. */
-export function ExampleQuestionsNote({ className }: { className?: string }) {
-  return (
-    <SampleNote className={className}>
-      Questions d’exemple, non validées scientifiquement : elles seront remplacées par des questionnaires validés.
-    </SampleNote>
   )
 }

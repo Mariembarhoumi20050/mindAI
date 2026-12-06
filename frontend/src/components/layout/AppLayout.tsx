@@ -42,8 +42,8 @@ export function AppLayout({ variant = 'student' }: { variant?: 'student' | 'admi
   const settingsPath = variant === 'admin' ? null : '/app/parametres'
 
   return (
-    <div className="min-h-svh bg-canvas lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-svh flex-col gap-1 border-r border-line bg-white px-4 py-6 lg:flex">
+    <div className="min-h-svh bg-linear-to-br from-canvas via-sand to-sky/60 bg-fixed lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-svh flex-col gap-1 border-r border-line/70 bg-white/80 px-4 py-6 backdrop-blur lg:flex">
         <Link to={variant === 'admin' ? '/admin' : '/app'} className="mb-6 px-2" aria-label="MindAI, accueil">
           <Logo />
         </Link>
@@ -56,7 +56,7 @@ export function AppLayout({ variant = 'student' }: { variant?: 'student' | 'admi
 
         <div className="mt-auto grid gap-3">
           {variant === 'student' && (
-            <Link to="/app/aide" className="block rounded-xl bg-bloom-50 p-4 text-sm transition-colors hover:bg-bloom-50/70">
+            <Link to="/app/aide" className="block rounded-2xl bg-linear-to-br from-bloom-50 to-peach-50 p-4 text-sm transition-transform hover:-translate-y-0.5">
               <span className="mb-1 flex items-center gap-2 font-bold text-bloom">
                 <LifeBuoy className="size-4" aria-hidden />
                 Besoin de parler ?
@@ -145,8 +145,8 @@ function SideLink({ item }: { item: NavItem }) {
       end={end}
       className={({ isActive }) =>
         cn(
-          'flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-semibold transition-colors',
-          isActive ? 'bg-brand-50 text-brand' : 'text-mute hover:bg-canvas hover:text-ink',
+          'flex min-h-11 items-center gap-3 rounded-full px-4 text-[15px] font-semibold transition-colors',
+          isActive ? 'bg-linear-to-r from-brand to-sea text-white shadow-[0_6px_16px_-8px_rgb(31_95_174/0.7)]' : 'text-mute hover:bg-sand hover:text-ink',
         )
       }
     >

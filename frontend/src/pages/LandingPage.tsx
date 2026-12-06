@@ -4,16 +4,20 @@ import {
   BarChart3,
   ClipboardList,
   EyeOff,
+  Heart,
   Languages,
   Lightbulb,
   Lock,
   MessageCircle,
   ShieldCheck,
+  Sun,
   Trash2,
 } from 'lucide-react'
 import { ButtonLink } from '../components/ui/Button'
 import { IconBadge, Logo } from '../components/ui/misc'
-import { DoorScene } from '../components/illustrations/DoorScene'
+import { MediterraneanScene } from '../components/illustrations/MediterraneanScene'
+import { CalmCorner } from '../components/illustrations/CalmCorner'
+import { cn } from '../lib/cn'
 
 const modules = [
   {
@@ -22,6 +26,7 @@ const modules = [
     title: 'Parler, en français ou en Derja',
     text: 'Un assistant qui écoute sans juger et t’aide à y voir plus clair face au stress, à la procrastination ou à la peur de l’échec.',
     tone: 'brand' as const,
+    bg: 'from-sky to-white',
   },
   {
     icon: ClipboardList,
@@ -29,6 +34,7 @@ const modules = [
     title: 'Faire le point en 10 minutes',
     text: 'Une auto-évaluation sur quatre dimensions : stress, procrastination, motivation, organisation. Des indicateurs clairs, jamais un diagnostic.',
     tone: 'mint' as const,
+    bg: 'from-mint-50 to-white',
   },
   {
     icon: Lightbulb,
@@ -36,6 +42,7 @@ const modules = [
     title: 'Des conseils qui te ressemblent',
     text: 'Pomodoro, découpage des tâches, planning, respiration : des techniques choisies selon tes résultats et tes objectifs.',
     tone: 'sun' as const,
+    bg: 'from-sun-50 to-white',
   },
   {
     icon: BarChart3,
@@ -43,6 +50,7 @@ const modules = [
     title: 'Comprendre, sans exposer personne',
     text: 'Pour l’université : des tendances anonymes et agrégées pour mieux accompagner les étudiants.',
     tone: 'bloom' as const,
+    bg: 'from-bloom-50 to-white',
   },
 ]
 
@@ -61,56 +69,88 @@ const promises = [
 
 export function LandingPage() {
   return (
-    <div className="min-h-svh bg-white">
-      {/* Hero */}
-      <div className="bg-brand-deep text-white">
-        <header className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-5 sm:px-8">
-          <Logo light />
+    <div className="min-h-svh bg-canvas">
+      {/* Hero : ciel du matin */}
+      <div className="relative overflow-hidden bg-linear-to-b from-sky via-sand to-canvas">
+        <div className="pointer-events-none absolute -top-24 -right-24 size-[420px] rounded-full bg-peach/50 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute top-40 -left-32 size-[320px] rounded-full bg-brand-100/60 blur-3xl" aria-hidden />
+
+        <header className="relative mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-5 sm:px-8">
+          <Logo />
           <nav className="flex items-center gap-2" aria-label="Compte">
-            <Link to="/connexion" className="min-h-11 content-center rounded-xl px-4 font-semibold text-white/90 hover:bg-white/10">
+            <Link to="/connexion" className="min-h-11 content-center rounded-full px-4 font-semibold text-brand-deep hover:bg-white/60">
               Connexion
             </Link>
-            <ButtonLink to="/inscription" variant="light" className="hidden sm:inline-flex">
+            <ButtonLink to="/inscription" className="hidden sm:inline-flex">
               Créer mon compte
             </ButtonLink>
           </nav>
         </header>
 
-        <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-14 lg:pb-24">
+        <section className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 pt-6 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pt-12 lg:pb-24">
           <div className="animate-rise">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-sm text-white/90">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-brand shadow-soft">
               <Languages className="size-4" aria-hidden />
               Français et Derja
             </p>
-            <h1 className="text-[40px] leading-[1.05] font-extrabold sm:text-[52px]">Ta vie d’étudiant, un peu plus sereine.</h1>
-            <p className="mt-5 max-w-[56ch] text-lg text-brand-100">
+            <h1 className="text-[42px] leading-[1.04] font-extrabold text-brand-deep sm:text-[56px]">
+              Ta vie d’étudiant, <span className="bg-linear-to-r from-sea to-bloom bg-clip-text text-transparent">un peu plus sereine.</span>
+            </h1>
+            <p className="mt-5 max-w-[54ch] text-lg text-mute">
               MindAI t’accompagne face au stress des examens, à la procrastination et au manque d’organisation. Un espace bienveillant, privé, pensé pour les
               étudiants tunisiens.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink to="/inscription" variant="light" className="min-h-12 px-6 text-base">
+              <ButtonLink to="/inscription" className="min-h-12 px-6 text-base">
                 Commencer gratuitement
                 <ArrowRight className="size-[18px]" aria-hidden />
               </ButtonLink>
-              <a href="#modules" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-6 font-semibold text-white hover:bg-white/10">
+              <a
+                href="#modules"
+                className="inline-flex min-h-12 items-center rounded-full border border-brand-200 bg-white/70 px-6 font-semibold text-brand-deep hover:bg-white"
+              >
                 Découvrir les modules
               </a>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
+              <li className="flex items-center gap-2">
+                <Lock className="size-4 text-mint" aria-hidden /> Conversations privées
+              </li>
+              <li className="flex items-center gap-2">
+                <Heart className="size-4 text-bloom" aria-hidden /> Sans jugement
+              </li>
+              <li className="flex items-center gap-2">
+                <Sun className="size-4 text-sun" aria-hidden /> À ton rythme
+              </li>
+            </ul>
           </div>
-          <div className="mx-auto w-full max-w-[460px]">
-            <DoorScene className="h-auto w-full" />
+          <div className="relative mx-auto w-full max-w-[580px] animate-rise">
+            <MediterraneanScene className="h-auto w-full drop-shadow-[0_30px_40px_rgba(31,95,174,0.25)]" />
+            <div className="absolute -bottom-5 left-4 flex animate-float items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lift sm:left-8">
+              <span className="grid size-9 place-items-center rounded-full bg-mint-50 text-mint">
+                <MessageCircle className="size-[18px]" aria-hidden />
+              </span>
+              <span className="text-sm">
+                <span className="block font-bold">« Ahla bik ! Chnowa a7welek lyoum ? »</span>
+                <span className="text-mute">MindBot te répond en Derja</span>
+              </span>
+            </div>
           </div>
         </section>
       </div>
 
       {/* Modules */}
       <section id="modules" className="mx-auto max-w-[1240px] scroll-mt-6 px-4 py-16 sm:px-8 lg:py-24">
-        <h2 className="max-w-[24ch] text-[32px] leading-tight font-extrabold sm:text-[40px]">Quatre modules, un seul objectif : t’aider à avancer.</h2>
+        <p className="text-sm font-bold tracking-wide text-sea uppercase">Les modules</p>
+        <h2 className="mt-2 max-w-[24ch] text-[32px] leading-tight font-extrabold sm:text-[40px]">Quatre modules, un seul objectif : t’aider à avancer.</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {modules.map(({ icon, name, title, text, tone }) => (
-            <article key={name} className="rounded-2xl border border-line p-6 transition-colors hover:border-brand-200">
+          {modules.map(({ icon, name, title, text, tone, bg }) => (
+            <article
+              key={name}
+              className={cn('rounded-3xl border border-line/70 bg-linear-to-br p-6 shadow-soft transition-transform duration-200 hover:-translate-y-1', bg)}
+            >
               <div className="flex items-center gap-3">
-                <IconBadge icon={icon} tone={tone} />
+                <IconBadge icon={icon} tone={tone} className="bg-white shadow-soft" />
                 <span className="text-sm font-bold text-mute">{name}</span>
               </div>
               <h3 className="mt-5 text-xl font-bold">{title}</h3>
@@ -120,35 +160,41 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Étapes */}
-      <section className="bg-brand-50">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-24">
+      {/* Un coin de calme */}
+      <section className="bg-linear-to-br from-sand-100 via-peach-50 to-sky">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:py-24">
+          <CalmCorner className="mx-auto h-auto w-full max-w-[460px]" />
           <div>
-            <h2 className="text-[32px] leading-tight font-extrabold sm:text-[40px]">Comment ça marche</h2>
-            <p className="mt-3 max-w-[44ch] text-mute">Pas de pression, pas de classement. Juste un pas après l’autre.</p>
+            <p className="text-sm font-bold tracking-wide text-sea uppercase">Comment ça marche</p>
+            <h2 className="mt-2 text-[32px] leading-tight font-extrabold sm:text-[40px]">Pas de pression. Juste un pas après l’autre.</h2>
+            <ol className="mt-8 grid gap-4">
+              {steps.map(([title, text], i) => (
+                <li key={title} className="flex gap-5 rounded-3xl bg-white/85 p-5 shadow-soft backdrop-blur">
+                  <span className="grid size-11 flex-none place-items-center rounded-full bg-linear-to-br from-brand to-sea text-lg font-extrabold text-white">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <span className="block text-lg font-bold">{title}</span>
+                    <span className="mt-1 block text-mute">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="grid gap-4">
-            {steps.map(([title, text], i) => (
-              <li key={title} className="flex gap-5 rounded-2xl bg-white p-6">
-                <span className="grid size-11 flex-none place-items-center rounded-full bg-brand text-lg font-extrabold text-white">{i + 1}</span>
-                <span>
-                  <span className="block text-lg font-bold">{title}</span>
-                  <span className="mt-1 block text-mute">{text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
       {/* Confidentialité */}
       <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-8 lg:py-24">
-        <h2 className="max-w-[26ch] text-[32px] leading-tight font-extrabold sm:text-[40px]">Ta confiance compte plus que tout.</h2>
-        <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="text-sm font-bold tracking-wide text-sea uppercase">Confidentialité</p>
+        <h2 className="mt-2 max-w-[26ch] text-[32px] leading-tight font-extrabold sm:text-[40px]">Ta confiance compte plus que tout.</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {promises.map(({ icon: Icon, title, text }) => (
-            <div key={title}>
-              <Icon className="size-6 text-brand" aria-hidden />
-              <h3 className="mt-3 text-lg font-bold">{title}</h3>
+            <div key={title} className="rounded-3xl border border-line/70 bg-white p-6 shadow-soft">
+              <span className="grid size-11 place-items-center rounded-2xl bg-sky text-brand">
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <h3 className="mt-4 text-lg font-bold">{title}</h3>
               <p className="mt-1.5 text-mute">{text}</p>
             </div>
           ))}
@@ -157,12 +203,16 @@ export function LandingPage() {
 
       {/* Appel final */}
       <section className="px-4 pb-16 sm:px-8">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-6 rounded-3xl bg-brand px-6 py-10 text-white sm:px-12">
-          <div>
+        <div className="relative mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[2rem] bg-linear-to-br from-brand-deep via-brand to-sea px-6 py-12 text-white shadow-lift sm:px-12">
+          <svg className="pointer-events-none absolute right-0 bottom-0 w-[520px] opacity-20" viewBox="0 0 520 120" aria-hidden>
+            <path d="M0 60c40-20 80-20 120 0s80 20 120 0 80-20 120 0 80 20 120 0 40-10 40-10v70H0z" fill="#fff" />
+            <path d="M0 90c40-16 80-16 120 0s80 16 120 0 80-16 120 0 80 16 120 0 40-8 40-8v40H0z" fill="#fff" />
+          </svg>
+          <div className="relative">
             <h2 className="text-[28px] leading-tight font-extrabold sm:text-[34px]">Prêt·e à faire le premier pas ?</h2>
             <p className="mt-2 text-brand-100">Création de compte en moins d’une minute.</p>
           </div>
-          <ButtonLink to="/inscription" variant="light" className="min-h-12 px-6 text-base">
+          <ButtonLink to="/inscription" variant="light" className="relative min-h-12 px-6 text-base">
             Créer mon espace
             <ArrowRight className="size-[18px]" aria-hidden />
           </ButtonLink>

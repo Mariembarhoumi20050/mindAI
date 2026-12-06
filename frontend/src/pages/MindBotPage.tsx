@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { AlertTriangle, ArrowLeft, MessageCircle, Plus, Send, Sparkles, Trash2 } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Plus, Send, Sparkles, Trash2 } from 'lucide-react'
 import { Button } from '../components/ui/Button'
+import { CalmCorner } from '../components/illustrations/CalmCorner'
 import { HelpCard } from '../components/HelpCard'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import type { ChatMessage, Conversation } from '../types'
@@ -220,10 +221,8 @@ export function MindBotPage() {
             </p>
           ) : !active && !pending ? (
             <div className="mx-auto flex h-full max-w-[520px] flex-col justify-center text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand">
-                <MessageCircle className="size-7" aria-hidden />
-              </span>
-              <h3 className="mt-4 text-2xl font-extrabold">De quoi as-tu envie de parler ?</h3>
+              <CalmCorner className="mx-auto h-auto w-full max-w-[220px]" label="Une étudiante sereine devant une fenêtre donnant sur la mer" />
+              <h3 className="mt-2 text-2xl font-extrabold">De quoi as-tu envie de parler ?</h3>
               <p className="mt-2 text-mute">Écris comme tu parles, en français ou en Derja. Il n’y a pas de mauvaise question.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-2">
                 {config.suggestions.map((s) => (

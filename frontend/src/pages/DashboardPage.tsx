@@ -1,19 +1,17 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { BarChart3, ChevronRight, ClipboardList, Flame, Lightbulb, MessageCircle, Send, Target } from 'lucide-react'
+import { BarChart3, ChevronRight, ClipboardList, Lightbulb, MessageCircle, Send, Target } from 'lucide-react'
 import { Button, ButtonLink } from '../components/ui/Button'
 import { Card, CardLabel } from '../components/ui/Card'
-import { NotDiagnosis, ProgressBar, SampleNote } from '../components/ui/misc'
+import { NotDiagnosis, ProgressBar } from '../components/ui/misc'
 import { DimensionBars } from '../components/DimensionBars'
 import { RecommendationCard } from '../components/RecommendationCard'
+import { BreathingCard } from '../components/BreathingCard'
+import { MediterraneanScene } from '../components/illustrations/MediterraneanScene'
 import { useAuth } from '../features/auth/AuthContext'
-import { activeDays } from '../mocks/data'
 import { api } from '../lib/api'
 import { useLoad } from '../lib/useLoad'
 import { formatDate, formatToday, greeting } from '../lib/format'
-import { cn } from '../lib/cn'
-
-const DAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 
 export function DashboardPage() {
   const { user } = useAuth()
@@ -26,7 +24,6 @@ export function DashboardPage() {
   // Conseil du jour : un conseil non rejeté, qui change chaque jour
   const candidates = (recos ?? []).filter((r) => r.feedback !== 'not_useful')
   const tip = candidates.length ? candidates[new Date().getDate() % candidates.length] : null
-  const activeCount = activeDays.filter(Boolean).length
 
   function ask(e: FormEvent) {
     e.preventDefault()
@@ -35,17 +32,21 @@ export function DashboardPage() {
 
   return (
     <div className="grid animate-rise gap-5">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[28px] leading-tight font-extrabold sm:text-[32px]">
-            {greeting()}, {user?.firstName}
-          </h1>
-          <p className="mt-1 text-mute">{formatToday()}</p>
+      <header className="relative overflow-hidden rounded-3xl bg-linear-to-br from-sky via-sand to-peach-50 shadow-soft">
+        <div className="grid items-center sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+          <div className="relative z-10 p-6 sm:p-8">
+            <p className="text-sm font-semibold text-sea">{formatToday()}</p>
+            <h1 className="mt-1 text-[30px] leading-tight font-extrabold sm:text-[36px]">
+              {greeting()}, {user?.firstName}
+            </h1>
+            <p className="mt-2 max-w-[42ch] text-mute">Prends une seconde pour toi. Ici, tu avances à ton rythme, un petit pas à la fois.</p>
+            <ButtonLink to="/app/mindbot" className="mt-5">
+              <MessageCircle className="size-[18px]" aria-hidden />
+              Parler à MindBot
+            </ButtonLink>
+          </div>
+          <MediterraneanScene compact className="order-first h-40 w-full sm:order-none sm:h-full sm:min-h-[240px]" />
         </div>
-        <ButtonLink to="/app/mindbot">
-          <MessageCircle className="size-[18px]" aria-hidden />
-          Parler à MindBot
-        </ButtonLink>
       </header>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
@@ -68,20 +69,7 @@ export function DashboardPage() {
           </div>
         </Card>
 
-        <Card tone="tint" className="flex flex-col">
-          <CardLabel icon={Flame}>Ta régularité cette semaine (exemple)</CardLabel>
-          <div className="grid grid-cols-7 gap-1.5">
-            {DAYS.map((d, i) => (
-              <div key={i} className="text-center text-[13px] text-mute">
-                <span className={cn('mb-1 block aspect-square rounded-[10px]', activeDays[i] ? 'bg-mint' : 'bg-white')} />
-                {d}
-              </div>
-            ))}
-          </div>
-          <p className="mt-auto pt-4 text-sm text-mute">
-            <span className="font-bold text-ink">{activeCount} jours actifs.</span> Chaque petit pas compte.
-          </p>
-        </Card>
+        <BreathingCard />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
@@ -154,7 +142,6 @@ export function DashboardPage() {
           </ul>
         </Card>
       </div>
-      <SampleNote />
     </div>
   )
 }

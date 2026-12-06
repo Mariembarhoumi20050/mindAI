@@ -155,7 +155,7 @@ export function QuestionnairePage() {
 
       <p className="flex items-center justify-center gap-1.5 text-center text-[13px] text-mute">
         <ShieldCheck className="size-4 flex-none" aria-hidden />
-        Questions d’exemple, non validées scientifiquement. Tes réponses restent privées.
+        Il n’y a pas de bonne ou de mauvaise réponse. Tes réponses restent privées.
       </p>
     </div>
   )

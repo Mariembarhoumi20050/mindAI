@@ -5,6 +5,7 @@ import { ApiError } from '../lib/api'
 import { Button } from '../components/ui/Button'
 import { Field } from '../components/ui/Field'
 import { Logo } from '../components/ui/misc'
+import { MediterraneanScene } from '../components/illustrations/MediterraneanScene'
 import { useAuth } from '../features/auth/AuthContext'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -12,22 +13,21 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
   return (
     <div className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <aside className="relative hidden overflow-hidden bg-brand-deep p-12 text-white lg:flex lg:flex-col">
-        <Link to="/" aria-label="Retour à l’accueil">
-          <Logo light />
+      <aside className="relative hidden overflow-hidden bg-linear-to-b from-sky via-sand to-peach-50 p-12 lg:flex lg:flex-col">
+        <div className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full bg-peach/60 blur-3xl" aria-hidden />
+        <Link to="/" aria-label="Retour à l’accueil" className="relative">
+          <Logo />
         </Link>
-        <div className="mt-auto max-w-[30ch]">
-          <p className="text-[34px] leading-[1.1] font-extrabold tracking-tight">« Un pas après l’autre, à ton rythme. »</p>
-          <p className="mt-4 text-brand-100">Tes échanges avec MindBot restent privés. Tu peux supprimer tes données à tout moment.</p>
+        <div className="relative my-auto py-8">
+          <MediterraneanScene className="mx-auto h-auto w-full max-w-[520px] drop-shadow-[0_24px_32px_rgba(31,95,174,0.22)]" />
         </div>
-        {/* Arches décoratives */}
-        <svg className="pointer-events-none absolute -right-16 -bottom-10 w-[380px] opacity-25" viewBox="0 0 300 300" aria-hidden>
-          <path d="M40 300V140a110 110 0 0 1 220 0v160" fill="none" stroke="#fff" strokeWidth="14" />
-          <path d="M90 300V160a60 60 0 0 1 120 0v140" fill="none" stroke="#fff" strokeWidth="10" />
-        </svg>
+        <div className="relative max-w-[34ch]">
+          <p className="text-[30px] leading-[1.15] font-extrabold tracking-tight text-brand-deep">« Un pas après l’autre, à ton rythme. »</p>
+          <p className="mt-3 text-mute">Tes échanges avec MindBot restent privés. Tu peux supprimer tes données à tout moment.</p>
+        </div>
       </aside>
 
-      <main className="flex flex-col px-4 py-6 sm:px-10">
+      <main className="flex flex-col bg-white px-4 py-6 sm:px-10">
         <Link to="/" className="lg:hidden" aria-label="Retour à l’accueil">
           <Logo />
         </Link>

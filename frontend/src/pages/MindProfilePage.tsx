@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ChevronRight, ClipboardList, Clock, History, Lock } from 'lucide-react'
 import { ButtonLink } from '../components/ui/Button'
 import { Card, CardLabel } from '../components/ui/Card'
-import { ExampleQuestionsNote, NotDiagnosis, PageHeader } from '../components/ui/misc'
+import { NotDiagnosis, PageHeader } from '../components/ui/misc'
 import { DimensionBars } from '../components/DimensionBars'
 import { DIMENSIONS } from '../lib/dimensions'
 import { api } from '../lib/api'
@@ -101,7 +101,6 @@ export function MindProfilePage() {
           <p className="mt-3 text-[13px] text-mute">Tu peux supprimer ton historique à tout moment depuis les paramètres.</p>
         </Card>
       )}
-      <ExampleQuestionsNote />
     </div>
   )
 }
